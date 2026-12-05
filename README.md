@@ -1,4 +1,4 @@
-# Rihla: cheap flights website
+# Rihla: cheap flights website 
 
 A complete travel search website with these pages:
 - **Home:** search box, plus "Cheapest flights from Muscat" deals, how it works and FAQ
