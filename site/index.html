@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rihla — Cheap Flights</title>
+<meta name="description" content="Compare cheap flights from Oman and the Gulf. Find the cheapest days to fly and book with the airline or agent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident consumer travel site, quick and friendly
+   IDEA: a boarding pass — the search box is the pass, results read like a fare board
+   PICTURE: hero of layered Omani dunes at dusk with a plane crossing; search card set over it
+   COLOUR and TYPE: sky blue dominant, white surfaces, sunflower accent; Archivo + Inter
+   LAYOUT: sticky header → hero+search → deals → how it works → FAQ → footer; results view = filters + list */
+:root{color-scheme:light dark;--sky:light-dark(#0b63ce,#0b3d82);--sky2:light-dark(#084da3,#082c5e);--bg:light-dark(#f3f6fa,#07101f);--card:light-dark(#fff,#0f1c33);--ink:light-dark(#0c1626,#e8eef8);--mut:light-dark(#5a6a80,#9aabc4);--line:light-dark(#dde4ee,#22324d);--sun:#ffcf3f;--sunink:#2a2100;--good:light-dark(#08794a,#5fd69b);--goodbg:light-dark(#e5f6ee,#0f2e22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+a{color:inherit}.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.mut{color:var(--mut);font-size:14px}.hide{display:none!important}
+button,input,select{font:inherit}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!-- Travelpayouts Drive -->
+<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+  (function () {
+      var script = document.createElement("script");
+      script.async = 1;
+      script.setAttribute("data-cmp-ab","2");
+      script.src = 'https://emrldtp.cc/NjExNTY1.js?t=611565';
+      document.head.appendChild(script);
+  })();
+</script>
+</head>
+<body>
+<style>
+.hd{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:800 24px Archivo,sans-serif;color:var(--ink)}
+.logo svg{width:34px;height:34px;flex:none}.logo span{white-space:nowrap}
+.nav{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mut)}
+.nav a.on{background:var(--bg);color:var(--ink)}
+.curSel{width:auto;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:0 12px;font-weight:600}
+@media(max-width:700px){.hd .wrap{flex-wrap:wrap;gap:6px 12px;padding-block:8px}.nav{order:3;flex-basis:100%}.curSel{margin-left:auto}}
+</style>
+<header class="hd"><div class="wrap">
+<a class="logo" href="#home" aria-label="Home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0b63ce"/><circle cx="26" cy="15" r="6" fill="#ffcf3f"/><path d="M4 28c6-5 11-5 16-2s10 3 16-2v8a19 19 0 0 1-32-4z" fill="#fff" opacity=".9"/><path d="M9 19l20-6-3 4 6 1-1 2-7-1-5 4h-3l3-4-8 2z" fill="#fff"/></svg><span id="brand">Rihla</span></a>
+<nav class="nav" aria-label="Main"><a href="#home" data-v="home">Flights</a><a href="#hotels" data-v="hotels">Hotels</a><a href="#deals" data-v="deals">Deals</a><a href="#about" data-v="about">About</a></nav>
+<select class="curSel" id="cur" aria-label="Currency"><option value="omr">OMR ر.ع.</option><option value="usd">USD $</option><option value="eur">EUR €</option><option value="gbp">GBP £</option><option value="aed">AED</option></select>
+</div></header>
+
+<main>
+<style>
+.hero{position:relative;background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 100%);color:#fff;overflow:hidden;padding:clamp(34px,6vw,72px) 0 150px}
+.hero h1{font-size:clamp(32px,5.2vw,52px);font-weight:800;max-width:16ch}
+.hero p{margin:12px 0 0;max-width:46ch;color:#dbe8fb;font-size:17px}
+.hero .art{position:absolute;inset:auto 0 0 0;height:190px;pointer-events:none}
+.hero .art svg{width:100%;height:100%;display:block}
+.sc{position:relative;z-index:2;margin-top:-118px;background:var(--card);color:var(--ink);border-radius:20px;box-shadow:0 20px 44px rgba(4,20,52,.22);padding:18px clamp(14px,2.4vw,24px) 20px}
+.trip{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.trip label{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-weight:600;font-size:14px}
+.trip input{accent-color:var(--sky)}.trip label:has(input:checked){background:var(--ink);color:var(--card);border-color:var(--ink)}
+.trip input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.fields{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr) auto;gap:8px;align-items:stretch}
+.od{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:6px;align-items:center}
+.fld{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 12px 6px}
+.fld label{display:block;font-size:12px;color:var(--mut);line-height:1.2}
+.fld input,.fld button.tv{width:100%;border:0;background:transparent;color:var(--ink);font-size:16px;font-weight:600;min-height:32px;padding:0;text-align:left;cursor:pointer}
+.fld input:focus{outline:none}.fld:focus-within{border-color:var(--sky);box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 25%,transparent)}
+.fld small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swap{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px;justify-self:center}
+.go{min-height:60px;padding:0 26px;border:0;border-radius:12px;background:var(--sun);color:var(--sunink);font:800 17px Archivo,sans-serif;cursor:pointer;white-space:nowrap}
+.go:hover{filter:brightness(.96)}
+.opts{display:flex;gap:16px;margin-top:10px;font-size:14px;flex-wrap:wrap}.opts label{display:flex;gap:6px;align-items:center;min-height:32px;cursor:pointer}
+.sug{position:absolute;left:-1px;right:-1px;top:calc(100% + 4px);z-index:20;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.15);max-height:300px;overflow:auto;padding:6px;margin:0;list-style:none}
+.sug li{padding:10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}.sug li:hover,.sug li.act{background:var(--bg)}
+.sug b{font-weight:600}.sug span{color:var(--mut);font-size:13px}
+.pop{position:absolute;right:-1px;top:calc(100% + 4px);z-index:20;width:280px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.15);padding:14px}
+.cnt{display:flex;align-items:center;justify-content:space-between;padding:6px 0}.cnt div{display:flex;align-items:center;gap:12px}
+.cnt button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.done{width:100%;margin-top:8px;min-height:44px;border:0;border-radius:10px;background:var(--sky);color:#fff;font-weight:600;cursor:pointer}
+.err{color:#d93025;font-size:14px;margin-top:8px}
+@media(max-width:980px){.fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.od{grid-column:1/-1}.go{grid-column:1/-1}.fields .tvw{grid-column:1/-1}}
+@media(max-width:600px){.od{grid-template-columns:1fr}.swap{position:absolute;right:10px;top:46px;z-index:3;transform:rotate(90deg)}.od{position:relative}}
+</style>
+<section id="v-home" class="view">
+<div class="hero"><div class="wrap">
+<h1>Cheap flights from Oman, found in seconds</h1>
+<p>Compare fares across airlines and travel agents, see the cheapest days to fly, then book directly with the seller.</p>
+</div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax slice">
+<defs><linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf3f" stop-opacity=".55"/><stop offset="1" stop-color="#e8a33a" stop-opacity=".35"/></linearGradient></defs>
+<circle cx="980" cy="92" r="40" fill="#ffcf3f" opacity=".9"/><circle cx="980" cy="92" r="60" fill="#ffcf3f" opacity=".15"/>
+<g fill="#fff" opacity=".9"><path d="M690 52l70-18-9 12 22 3-4 6-24-2-17 13h-10l10-13-36 6z"/></g>
+<path d="M560 70 C620 58 650 52 690 52" stroke="#fff" stroke-width="2" stroke-dasharray="4 8" fill="none" opacity=".5"/>
+<path d="M0 120 C180 80 330 90 470 118 S760 150 900 112 1120 80 1200 98V190H0Z" fill="url(#d1)"/>
+<path d="M0 150 C160 120 300 130 440 150 S720 176 880 146 1100 120 1200 140V190H0Z" fill="#ffffff" opacity=".12"/>
+<path d="M0 176 C220 156 420 160 600 172 S980 184 1200 168V190H0Z" fill="var(--bg)"/>
+</svg></div>
+</div>
+<div class="wrap">
+<form class="sc" id="sc" autocomplete="off" novalidate>
+<div class="trip" role="radiogroup" aria-label="Trip type">
+<label><input type="radio" name="tt" value="rt" checked>Return</label><label><input type="radio" name="tt" value="ow">One way</label>
+</div>
+<div class="fields">
+<div class="od">
+<div class="fld"><label for="o">From</label><input id="o" placeholder="City or airport" spellcheck="false"><small id="oh"></small><ul class="sug hide" id="oS"></ul></div>
+<button type="button" class="swap" id="swap" aria-label="Swap origin and destination">⇄</button>
+<div class="fld"><label for="d">To</label><input id="d" placeholder="City or airport" spellcheck="false"><small id="dh"></small><ul class="sug hide" id="dS"></ul></div>
+</div>
+<div class="fld"><label for="dep">Depart</label><input id="dep" type="date"></div>
+<div class="fld" id="retF"><label for="ret">Return</label><input id="ret" type="date"></div>
+<div class="fld tvw"><label for="tvB">Travellers</label><button type="button" class="tv" id="tvB" aria-expanded="false">1 adult</button>
+<div class="pop hide" id="tvP">
+<div class="cnt"><span>Adults<br><small class="mut">12+</small></span><div><button type="button" data-k="ad" data-n="-1" aria-label="Fewer adults">−</button><b id="adN">1</b><button type="button" data-k="ad" data-n="1" aria-label="More adults">+</button></div></div>
+<div class="cnt"><span>Children<br><small class="mut">2–11</small></span><div><button type="button" data-k="ch" data-n="-1" aria-label="Fewer children">−</button><b id="chN">0</b><button type="button" data-k="ch" data-n="1" aria-label="More children">+</button></div></div>
+<button type="button" class="done" id="tvDone">Done</button></div></div>
+<button class="go" type="submit">Search flights</button>
+</div>
+<div class="opts"><label><input type="checkbox" id="direct"> Direct flights only</label></div>
+<div class="err" id="err" role="alert"></div>
+</form>
+</div>
+
+<style>
+.sec{padding:clamp(40px,6vw,72px) 0 0}
+.sechd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.deals{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.deal{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:190px;padding:16px;border-radius:16px;color:#fff;text-align:left;border:0;cursor:pointer;overflow:hidden;transition:transform .15s}
+.deal:hover{transform:translateY(-3px)}
+.deal svg{position:absolute;inset:0;width:100%;height:100%}
+.deal>*:not(svg){position:relative}
+.deal h3{font-size:22px}.deal .c{font-size:13px;opacity:.85}
+.deal .pr{margin-top:8px;display:flex;justify-content:space-between;align-items:end;gap:8px}
+.deal .pr b{font:800 22px Archivo,sans-serif;white-space:nowrap}.deal .pr span{font-size:12px;opacity:.85}
+.sample{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--sun);color:var(--sunink)}
+</style>
+<section class="sec" id="deals"><div class="wrap">
+<div class="sechd"><div><h2 id="dealsH">Cheapest flights from Muscat</h2><p class="mut" style="margin:0">Lowest fares found recently for the next few weeks. Tap one to search it.</p></div><span class="sample hide" id="dealsSample">Sample prices for preview</span></div>
+<div class="deals" id="dealsG"></div>
+</div></section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.how b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sun);color:var(--sunink);font:800 18px Archivo,sans-serif;margin-bottom:12px}
+.how h3{font-size:19px;margin-bottom:6px}.how p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+</style>
+<section class="sec"><div class="wrap">
+<h2>How Rihla saves you money</h2>
+<p class="mut" style="margin:0 0 18px">We don't sell tickets or add fees. We find the fare, you book with the airline or agent.</p>
+<div class="how">
+<div><b>1</b><h3>Search once</h3><p>Fares from many airlines and booking sites in one list, cheapest first.</p></div>
+<div><b>2</b><h3>Pick the cheapest day</h3><p>The price strip shows nearby days, so moving your trip a day can cut the cost.</p></div>
+<div><b>3</b><h3>Book with the seller</h3><p>Choose a fare and finish booking on the airline's or agent's own site.</p></div>
+</div>
+</div></section>
+
+<style>
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+.faq summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}
+.faq p{margin:0 0 14px;color:var(--mut)}
+</style>
+<section class="sec" id="faq"><div class="wrap">
+<h2>Questions</h2>
+<div class="faq" style="margin-top:14px">
+<details><summary>Do you sell tickets?</summary><p>No. Rihla compares fares and sends you to the airline or travel agent to book. You pay them directly, and they handle your ticket, changes and refunds.</p></details>
+<details><summary>Is the price I see final?</summary><p>Prices are the cheapest fares found recently and can change. The seller's page shows the live price, plus any bag or seat fees, before you pay.</p></details>
+<details><summary>Why is a fare cheaper on some days?</summary><p>Airlines price by demand. Midweek and early-morning flights are often cheaper; use the price strip on the results page to compare.</p></details>
+<details><summary>Is Rihla free?</summary><p>Yes. We may earn a small commission from the seller when you book, which never changes your price.</p></details>
+</div>
+</div></section>
+</section>
+
+<style>
+.view{min-height:60vh}
+.resTop{background:var(--sky);color:#fff;padding:14px 0}
+.resTop .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.resTop h1{font-size:clamp(20px,2.6vw,26px)}.resTop p{margin:0;color:#dbe8fb;font-size:14px}
+.edit{margin-left:auto;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:600;cursor:pointer}
+#resSearch .sc{margin:14px 0 0}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:16px 0}
+.sd{min-height:64px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.sd span{font-size:12px;color:var(--mut);white-space:nowrap}.sd b{font-size:14px;white-space:nowrap}
+.sd.cheap b{color:var(--good)}.sd.cheap{background:var(--goodbg)}
+.sd.on{border:2px solid var(--sky);box-shadow:0 4px 14px rgba(11,99,206,.18)}
+.sd:disabled{opacity:.4;cursor:default}
+.lay{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start;padding-bottom:40px}
+.filt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;position:sticky;top:80px}
+.filt h3{font-size:15px;margin:14px 0 8px}.filt h3:first-child{margin-top:0}
+.fc{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px;cursor:pointer}.fc span{margin-left:auto;color:var(--mut);white-space:nowrap}
+.fc input{width:18px;height:18px;accent-color:var(--sky)}
+input[type=range]{width:100%;accent-color:var(--sky)}
+.fbtn{display:none}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.tabs button{border:0;background:transparent;color:var(--ink);padding:10px 8px;cursor:pointer;text-align:left;border-bottom:3px solid transparent;min-height:60px}
+.tabs button+button{border-left:1px solid var(--line)}
+.tabs button.on{border-bottom-color:var(--sky);background:color-mix(in srgb,var(--sky) 6%,transparent)}
+.tabs b{display:block;font-size:15px}.tabs span{font-size:13px;color:var(--mut);white-space:nowrap}
+.list{display:grid;gap:10px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) 170px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.res:hover{border-color:color-mix(in srgb,var(--sky) 50%,var(--line))}
+.legs{padding:16px 18px;display:grid;gap:14px}
+.leg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}
+.al{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font:700 13px Archivo,sans-serif}
+.ln{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.ln .t b{font:700 19px Archivo,sans-serif;display:block;white-space:nowrap}.ln .t span{font-size:13px;color:var(--mut)}
+.ln .t.r{text-align:right}
+.mid{text-align:center;font-size:13px;color:var(--mut);white-space:nowrap}
+.mid i{display:block;height:2px;background:var(--line);margin:4px 0;position:relative}
+.mid i.st::after{content:"";position:absolute;left:50%;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--card);border:2px solid #e8710a;transform:translateX(-50%)}
+.mid .dr{color:var(--good);font-weight:600}.mid .sp{color:#c25e00}
+.aln{font-size:13px;color:var(--mut);padding-left:52px}
+.buy{border-left:1px dashed var(--line);padding:16px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:2px;background:color-mix(in srgb,var(--bg) 50%,var(--card))}
+.buy .p{font:800 26px Archivo,sans-serif;white-space:nowrap}.buy small{color:var(--mut);font-size:12px;white-space:nowrap}
+.buy .sel{margin-top:8px;min-height:44px;width:100%;border:0;border-radius:10px;background:var(--sky);color:#fff;font-weight:600;cursor:pointer}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sun);color:var(--sunink);margin-bottom:4px}
+.note{padding:18px;border-radius:14px;border:1px dashed var(--line);color:var(--mut);background:var(--card)}
+.skel{height:120px;border-radius:16px;background:linear-gradient(90deg,var(--card),var(--line),var(--card));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.more{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-size:14px;font-weight:600}
+@media(max-width:860px){.lay{grid-template-columns:1fr}.filt{position:static;display:none}.filt.open{display:block}.fbtn{display:inline-flex}}
+@media(max-width:600px){.res{grid-template-columns:1fr}.buy{border-left:0;border-top:1px dashed var(--line);flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.buy .sel{width:auto;padding:0 22px;margin:0}.strip{grid-template-columns:repeat(7,minmax(64px,1fr));overflow-x:auto}.ln .t b{font-size:17px}.tabs span{white-space:normal}}
+</style>
+<section id="v-results" class="view hide">
+<div class="resTop"><div class="wrap"><div><h1 id="rTitle">Muscat → Istanbul</h1><p id="rSub"></p></div><button class="edit" id="editB" type="button">Edit search</button></div></div>
+<div class="wrap">
+<div id="resSearch" class="hide"></div>
+<div class="strip" id="strip" aria-label="Prices on nearby days"></div>
+<div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap"><button class="chip fbtn" id="fBtn" type="button">Filters</button><span class="mut" id="rCount"></span><span class="sample hide" id="resSample">Sample prices for preview</span></div>
+<div class="lay">
+<aside class="filt" id="filt" aria-label="Filters"></aside>
+<div><div class="tabs" id="tabs"></div><div class="list" id="list"></div>
+<div class="more" id="moreSites"></div></div>
+</div>
+</div>
+</section>
+
+<style>
+.hhero{background:linear-gradient(180deg,#0a7a5c,#075a44);color:#fff;padding:clamp(30px,5vw,56px) 0 120px}
+.hhero h1{font-size:clamp(30px,4.6vw,46px);max-width:18ch}.hhero p{color:#d7f2e8;margin:10px 0 0}
+.hfields{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+.prov{display:grid;gap:10px;margin-top:16px}
+.pv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none}
+.pv b{font:700 18px Archivo,sans-serif}.pv span{display:block;font-size:14px;color:var(--mut)}
+.pv em{font-style:normal;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:10px;background:#0a7a5c;color:#fff;font-weight:600;white-space:nowrap}
+@media(max-width:980px){.hfields{grid-template-columns:1fr 1fr}.hfields .w{grid-column:1/-1}.hfields .go{grid-column:1/-1}}
+</style>
+<section id="v-hotels" class="view hide">
+<div class="hhero"><div class="wrap"><h1>Hotels at the lowest price</h1><p>Compare top hotel sites side by side, sorted cheapest first.</p></div></div>
+<div class="wrap">
+<form class="sc" id="hs" autocomplete="off">
+<div class="hfields">
+<div class="fld w"><label for="hc">Destination</label><input id="hc" placeholder="City" value="Istanbul"></div>
+<div class="fld"><label for="hi">Check in</label><input id="hi" type="date"></div>
+<div class="fld"><label for="ho">Check out</label><input id="ho" type="date"></div>
+<div class="fld"><label for="hg">Guests and rooms</label><select id="hg" style="width:100%;border:0;background:transparent;color:var(--ink);font-weight:600;min-height:32px"><option value="1-1">1 guest, 1 room</option><option value="2-1" selected>2 guests, 1 room</option><option value="3-1">3 guests, 1 room</option><option value="4-2">4 guests, 2 rooms</option><option value="6-3">6 guests, 3 rooms</option></select></div>
+<button class="go" type="submit" style="background:#0a7a5c;color:#fff">Search hotels</button>
+</div></form>
+<div id="hRes" style="padding:24px 0 40px"></div>
+</div>
+</section>
+
+<style>
+.page{max-width:760px;padding:clamp(30px,5vw,56px) 0 40px}.page h1{font-size:clamp(30px,4vw,42px);margin-bottom:14px}.page h2{font-size:22px;margin:26px 0 8px}.page p,.page li{color:var(--mut)}
+.blank{display:inline-block;min-width:180px;border-bottom:2px dashed var(--line);color:var(--mut);font-style:italic}
+</style>
+<section id="v-about" class="view hide"><div class="wrap"><div class="page">
+<h1>About Rihla</h1>
+<p>Rihla means "journey" in Arabic. We built it for travellers in Oman and the Gulf who want the cheapest fare without opening ten websites.</p>
+<h2>How it works</h2>
+<p>We search recent fares from many airlines and travel agents and show them in one list. When you choose a fare, you book on the seller's own site. We don't charge you anything.</p>
+<h2>How we make money</h2>
+<p>Some sellers pay us a small commission when you book through Rihla. It never changes the price you pay, and it never changes the order of results: cheapest is always cheapest.</p>
+<h2>Contact</h2>
+<p>Email: <span class="blank">your email address</span></p>
+<p>WhatsApp: <span class="blank">your number</span></p>
+</div></div></section>
+
+<section id="v-privacy" class="view hide"><div class="wrap"><div class="page">
+<h1>Privacy</h1>
+<p>Rihla does not ask for your name, email or payment details. Your last search and currency are remembered in your own browser so the form is ready next time. When you choose a fare, you leave Rihla for the seller's website, and their privacy policy applies there.</p>
+</div></div></section>
+</main>
+
+<style>
+.ft{margin-top:56px;background:var(--card);border-top:1px solid var(--line);padding:32px 0 26px}
+.ft .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:20px}
+.ft a{display:block;text-decoration:none;color:var(--mut);padding:4px 0;font-size:15px}.ft a:hover{color:var(--ink)}
+.ft h3{font-size:15px;margin-bottom:6px}
+@media(max-width:700px){.ft .wrap{grid-template-columns:1fr 1fr}.ft .wrap>div:first-child{grid-column:1/-1}}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(5,12,25,.55);display:grid;place-items:center;padding:16px}
+.md{background:var(--card);color:var(--ink);border-radius:20px;width:min(560px,100%);max-height:90vh;overflow:auto;padding:22px}
+.md h3{font-size:22px}.md .x{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.md .seg{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.md .book{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:16px;border-radius:12px;background:var(--sun);color:var(--sunink);font:800 17px Archivo,sans-serif;text-decoration:none}
+.md ul{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:14px}
+</style>
+<footer class="ft"><div class="wrap">
+<div><a class="logo" href="#home" style="padding:0"><span>Rihla</span></a><p class="mut" style="margin:8px 0 0;max-width:40ch">Cheap flights and hotels, compared. Prices are found recently and may change; the seller confirms the final price.</p></div>
+<div><h3>Explore</h3><a href="#home">Flights</a><a href="#hotels">Hotels</a><a href="#deals">Deals</a></div>
+<div><h3>Rihla</h3><a href="#about">About and contact</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a></div>
+</div><div class="wrap"><p class="mut" style="margin:22px 0 0">© <span id="yr"></span> Rihla</p></div></footer>
+
+<div class="ov hide" id="ov" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="md" id="md"></div></div>
+
+<script>
+{
+const BRAND='Rihla';
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const fmt=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return fmt(d)};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const yymmdd=s=>s.slice(2).replace(/-/g,'');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nice=s=>parse(s).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+const short=s=>parse(s).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+const E=encodeURIComponent;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const today=fmt(new Date());
+$('yr').textContent=new Date().getFullYear();
+
+const AP=`MCT|Muscat|Oman SLL|Salalah|Oman DQM|Duqm|Oman DXB|Dubai|UAE DWC|Dubai World Central|UAE SHJ|Sharjah|UAE AUH|Abu Dhabi|UAE DOH|Doha|Qatar BAH|Bahrain|Bahrain KWI|Kuwait City|Kuwait RUH|Riyadh|Saudi Arabia JED|Jeddah|Saudi Arabia DMM|Dammam|Saudi Arabia MED|Medina|Saudi Arabia CAI|Cairo|Egypt SSH|Sharm El Sheikh|Egypt HRG|Hurghada|Egypt AMM|Amman|Jordan BEY|Beirut|Lebanon IST|Istanbul|Turkey SAW|Istanbul Sabiha|Turkey AYT|Antalya|Turkey TZX|Trabzon|Turkey TBS|Tbilisi|Georgia BUS|Batumi|Georgia GYD|Baku|Azerbaijan EVN|Yerevan|Armenia TAS|Tashkent|Uzbekistan ALA|Almaty|Kazakhstan LHR|London Heathrow|UK LGW|London Gatwick|UK MAN|Manchester|UK CDG|Paris|France FRA|Frankfurt|Germany MUC|Munich|Germany AMS|Amsterdam|Netherlands MAD|Madrid|Spain BCN|Barcelona|Spain FCO|Rome|Italy MXP|Milan|Italy VIE|Vienna|Austria ZRH|Zurich|Switzerland GVA|Geneva|Switzerland PRG|Prague|Czechia ATH|Athens|Greece SJJ|Sarajevo|Bosnia BOM|Mumbai|India DEL|Delhi|India COK|Kochi|India TRV|Thiruvananthapuram|India CCJ|Kozhikode|India BLR|Bengaluru|India MAA|Chennai|India HYD|Hyderabad|India KHI|Karachi|Pakistan LHE|Lahore|Pakistan ISB|Islamabad|Pakistan DAC|Dhaka|Bangladesh CMB|Colombo|Sri Lanka KTM|Kathmandu|Nepal MLE|Male|Maldives BKK|Bangkok|Thailand HKT|Phuket|Thailand KUL|Kuala Lumpur|Malaysia SIN|Singapore|Singapore CGK|Jakarta|Indonesia DPS|Bali|Indonesia MNL|Manila|Philippines HKG|Hong Kong|Hong Kong PEK|Beijing|China PVG|Shanghai|China ICN|Seoul|South Korea NRT|Tokyo Narita|Japan HND|Tokyo Haneda|Japan NBO|Nairobi|Kenya ZNZ|Zanzibar|Tanzania ADD|Addis Ababa|Ethiopia JNB|Johannesburg|South Africa CPT|Cape Town|South Africa CMN|Casablanca|Morocco RAK|Marrakech|Morocco JFK|New York|USA LAX|Los Angeles|USA YYZ|Toronto|Canada SYD|Sydney|Australia MEL|Melbourne|Australia`.split(/ (?=[A-Z0-9]{3}\|)/).map(s=>{const[c,n,k]=s.split('|');return{c,n,k}});
+const apBy=c=>AP.find(a=>a.c===c);
+const cityOf=c=>apBy(c)?.n||c;
+const label=c=>{const a=apBy(c);return a?`${a.n} (${a.c})`:c};
+const AL={WY:'Oman Air',OV:'SalamAir',EK:'Emirates',FZ:'flydubai',EY:'Etihad',G9:'Air Arabia',QR:'Qatar Airways',GF:'Gulf Air',KU:'Kuwait Airways',J9:'Jazeera Airways',SV:'Saudia',XY:'flynas',TK:'Turkish Airlines',PC:'Pegasus',MS:'EgyptAir',RJ:'Royal Jordanian',AI:'Air India',IX:'Air India Express','6E':'IndiGo',PK:'PIA',UL:'SriLankan',BA:'British Airways',LH:'Lufthansa',SQ:'Singapore Airlines',TG:'Thai Airways',MH:'Malaysia Airlines',J2:'Azerbaijan Airlines',A9:'Georgian Airways'};
+const hue=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))%360;return h};
+
+/* ---------- state ---------- */
+const S=Object.assign({o:'MCT',d:'IST',dep:add(today,21),ret:add(today,28),rt:true,ad:1,ch:0,direct:false,cur:'omr'},store.get('rihla2')||{});
+if(S.dep<today){S.dep=add(today,21);S.ret=add(today,28)}
+const save=()=>store.set('rihla2',S);
+$('cur').value=S.cur;
+
+function syncForm(){
+  $('o').value=label(S.o);$('d').value=label(S.d);$('dep').value=S.dep;$('ret').value=S.ret||add(S.dep,7);
+  $('oh').textContent=apBy(S.o)?.k||'';$('dh').textContent=apBy(S.d)?.k||'';
+  document.querySelector(`input[name=tt][value=${S.rt?'rt':'ow'}]`).checked=true;$('retF').classList.toggle('hide',!S.rt);
+  $('direct').checked=S.direct;$('adN').textContent=S.ad;$('chN').textContent=S.ch;
+  const n=S.ad+S.ch;$('tvB').textContent=`${n} traveller${n>1?'s':''}`;
+}
+
+/* ---------- autocomplete ---------- */
+function suggest(inp,list,key){
+  let act=0,items=[];
+  const show=()=>{const q=inp.value.trim().toLowerCase().replace(/\s*\(.*$/,'');
+    items=(q?AP.filter(a=>a.c.toLowerCase()===q||a.n.toLowerCase().includes(q)||a.k.toLowerCase().startsWith(q)).sort((a,b)=>(b.c.toLowerCase()===q)-(a.c.toLowerCase()===q)||(a.n.toLowerCase().startsWith(q)?0:1)-(b.n.toLowerCase().startsWith(q)?0:1)):AP).slice(0,8);
+    act=0;list.innerHTML=items.map((a,i)=>`<li data-c="${esc(a.c)}" class="${i===0?'act':''}"><b>${esc(a.n)}</b><span>${esc(a.k)} · ${esc(a.c)}</span></li>`).join('')||'<li><span>No match: type the 3-letter airport code</span></li>';
+    list.classList.remove('hide')};
+  const pick=c=>{if(!c)return;S[key]=c;save();syncForm();list.classList.add('hide')};
+  inp.addEventListener('focus',()=>{inp.select();show()});inp.addEventListener('input',show);
+  inp.addEventListener('keydown',e=>{if(list.classList.contains('hide'))return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;[...list.children].forEach((li,i)=>li.classList.toggle('act',i===act))}
+    else if(e.key==='Enter'){e.preventDefault();pick(items[act]?.c||(/^[a-z]{3}$/i.test(inp.value.trim())?inp.value.trim().toUpperCase():''))}
+    else if(e.key==='Escape')list.classList.add('hide')});
+  list.addEventListener('mousedown',e=>{const li=e.target.closest('li[data-c]');if(li){e.preventDefault();pick(li.dataset.c)}});
+  inp.addEventListener('blur',()=>setTimeout(()=>{list.classList.add('hide');const v=inp.value.trim();
+    if(/^[a-z]{3}$/i.test(v))S[key]=v.toUpperCase();else if(items[0]&&v&&v!==label(S[key]))S[key]=items[0].c;save();syncForm()},120));
+}
+suggest($('o'),$('oS'),'o');suggest($('d'),$('dS'),'d');
+
+$('swap').addEventListener('click',()=>{[S.o,S.d]=[S.d,S.o];save();syncForm()});
+document.querySelectorAll('input[name=tt]').forEach(r=>r.addEventListener('change',()=>{S.rt=r.value==='rt';if(S.rt&&(!S.ret||S.ret<=S.dep))S.ret=add(S.dep,7);save();syncForm()}));
+$('dep').addEventListener('change',()=>{const len=S.ret?diff(S.dep,S.ret):7;S.dep=$('dep').value||S.dep;if(S.rt&&(!S.ret||S.ret<=S.dep))S.ret=add(S.dep,Math.max(len,1));save();syncForm()});
+$('ret').addEventListener('change',()=>{S.ret=$('ret').value;save()});
+$('direct').addEventListener('change',()=>{S.direct=$('direct').checked;save()});
+$('tvB').addEventListener('click',()=>{const h=$('tvP').classList.toggle('hide');$('tvB').setAttribute('aria-expanded',!h)});
+$('tvDone').addEventListener('click',()=>{$('tvP').classList.add('hide');$('tvB').setAttribute('aria-expanded','false')});
+$('tvP').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k,n=+b.dataset.n;
+  S[k]=Math.max(k==='ad'?1:0,Math.min(9,S[k]+n));if(S.ad+S.ch>9)S[k]-=n;save();syncForm()});
+$('cur').addEventListener('change',()=>{S.cur=$('cur').value;save();loadDeals();if(view==='results')runSearch()});
+
+/* ---------- data ---------- */
+async function api(path){
+  let r;try{r=await fetch(path,{headers:{Accept:'application/json'}})}catch(e){throw{off:true}}
+  if(!(r.headers.get('content-type')||'').includes('json'))throw{off:true};
+  const j=await r.json();if(!r.ok)throw j.error==='no_token'?{off:true}:{msg:j.error||'Search failed'};return j;
+}
+const money=(p,c=S.cur)=>{if(c==='omr')return`${Math.round(p).toLocaleString()} OMR`;try{return new Intl.NumberFormat(undefined,{style:'currency',currency:c.toUpperCase(),maximumFractionDigits:0}).format(p)}catch(e){return`${Math.round(p)} ${c.toUpperCase()}`}};
+const RATE={omr:.3845,usd:1,eur:.92,gbp:.79,aed:3.67};
+const rnd=seed=>{let x=0;for(const ch of seed)x=(x*131+ch.charCodeAt(0))>>>0;return()=>((x=(x*1664525+1013904223)>>>0)/4294967296)};
+function sampleFlights(){
+  const r=rnd(S.o+S.d+S.dep+S.ret),base=90+r()*260,pool=['WY','OV','EK','FZ','QR','TK','PC','G9','EY','GF','SV','XY'],out=[];
+  for(let i=0;i<16;i++){const al=pool[Math.floor(r()*pool.length)],st=r()<.3?0:r()<.75?1:2,dur=150+st*170+Math.floor(r()*200);
+    const h=Math.floor(r()*24),m=Math.floor(r()*12)*5,rh=Math.floor(r()*24),rm=Math.floor(r()*12)*5;
+    out.push({price:Math.round((base+st*-25+r()*180+(st===0?60:0))*RATE[S.cur]),airline:al,airlineName:AL[al],departAt:`${S.dep}T${pad(h)}:${pad(m)}:00`,returnAt:S.rt?`${S.ret}T${pad(rh)}:${pad(rm)}:00`:'',stops:st,backStops:S.rt?(r()<.4?0:1):null,durationTo:dur,durationBack:S.rt?dur+Math.floor(r()*60-30):null,duration:dur*(S.rt?2:1),originAirport:S.o,destinationAirport:S.d,url:''})}
+  return out;
+}
+function sampleCal(month){const r=rnd(S.o+S.d+month),days={},base=100+r()*200;const[Y,M]=month.split('-').map(Number);const n=new Date(Y,M,0).getDate();
+  for(let d=1;d<=n;d++)if(r()>.1)days[`${month}-${pad(d)}`]=Math.round((base+r()*160)*RATE[S.cur]);return days}
+const SAMPLE_DEALS=[['DXB',62],['DOH',89],['BAH',95],['COK',118],['BOM',112],['CAI',176],['IST',198],['TBS',205],['GYD',214],['BKK',265],['KUL',279],['LHR',389]];
+
+/* ---------- home deals ---------- */
+const scene=(i,city)=>{const h=[205,25,165,280,340,45,190,15][i%8];return`<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${h} 70% 52%)"/><stop offset="1" stop-color="hsl(${(h+30)%360} 65% 30%)"/></linearGradient></defs><rect width="300" height="200" fill="url(#g${i})"/><circle cx="${230-(i*23)%120}" cy="${50+(i*13)%30}" r="26" fill="#fff" opacity=".22"/><path d="M0 130 C70 ${100+(i*7)%30} 140 ${120+(i*11)%25} 300 ${105+(i*5)%30} V200 H0Z" fill="#000" opacity=".12"/><path d="M0 160 C90 140 180 ${150+(i*3)%20} 300 140 V200 H0Z" fill="#000" opacity=".22"/><rect y="110" width="300" height="90" fill="url(#g${i})" opacity="0"/></svg>`};
+async function loadDeals(){
+  $('dealsH').textContent=`Cheapest flights from ${cityOf(S.o)}`;
+  const g=$('dealsG');g.innerHTML='<div class="skel" style="height:190px"></div>'.repeat(4);
+  let deals,sample=false;
+  try{const j=await api(`/api/deals?${new URLSearchParams({origin:S.o,currency:S.cur})}`);deals=(j.deals||[]).slice(0,12)}
+  catch(e){sample=true;deals=SAMPLE_DEALS.filter(([c])=>c!==S.o).map(([c,p],i)=>({destination:c,price:Math.round(p*RATE[S.cur]),departAt:add(today,10+i*3)}))}
+  $('dealsSample').classList.toggle('hide',!sample);
+  if(!deals.length){g.innerHTML='<p class="note">No recent deals stored from this airport. Try a search above.</p>';return}
+  g.innerHTML=deals.map((d,i)=>`<button type="button" class="deal" data-d="${esc(d.destination)}" data-t="${esc((d.departAt||'').slice(0,10))}">${scene(i)}<div class="c">${esc(apBy(d.destination)?.k||'')}</div><h3>${esc(cityOf(d.destination))}</h3><div class="pr"><span>${d.departAt?esc(short(d.departAt.slice(0,10))):''}${d.stops===0?' · direct':''}</span><b>${esc(money(d.price))}</b></div></button>`).join('');
+}
+$('dealsG').addEventListener('click',e=>{const b=e.target.closest('.deal');if(!b)return;S.d=b.dataset.d;const t=b.dataset.t;
+  if(t&&t>=today){S.dep=t;S.ret=add(t,7)}save();syncForm();go('results')});
+
+/* ---------- search + results ---------- */
+let deals=[],sort='best',F={stops:new Set(),al:new Set(),max:Infinity,times:new Set()},sample=false,view='home';
+const hm=m=>m?`${Math.floor(m/60)}h ${pad(m%60)}m`:'';
+const tOf=s=>s?s.slice(11,16):'';
+const stopsTxt=n=>n==null?'':n===0?'Direct':n===1?'1 stop':`${n} stops`;
+const bucket=s=>{const h=+s.slice(11,13);return h<6?'night':h<12?'morning':h<18?'afternoon':'evening'};
+const pax=()=>S.ad+S.ch;
+
+$('sc').addEventListener('submit',e=>{e.preventDefault();
+  if(!S.o||!S.d){$('err').textContent='Choose where you are flying from and to.';return}
+  if(S.o===S.d){$('err').textContent='From and To are the same airport.';return}
+  if(!S.dep||S.dep<today){$('err').textContent='Choose a departure date from today onwards.';return}
+  if(S.rt&&(!S.ret||S.ret<=S.dep)){$('err').textContent='Return date must be after departure.';return}
+  $('err').textContent='';$('tvP').classList.add('hide');save();
+  if(view==='results'){$('resSearch').classList.add('hide');runSearch()}else go('results')});
+$('editB').addEventListener('click',()=>$('resSearch').classList.toggle('hide'));
+$('fBtn').addEventListener('click',()=>$('filt').classList.toggle('open'));
+
+async function runSearch(){
+  $('rTitle').textContent=`${cityOf(S.o)} → ${cityOf(S.d)}`;
+  $('rSub').textContent=`${nice(S.dep)}${S.rt?' – '+nice(S.ret):' · one way'} · ${pax()} traveller${pax()>1?'s':''}`;
+  document.title=`${cityOf(S.o)} to ${cityOf(S.d)} — ${BRAND}`;
+  $('list').innerHTML='<div class="skel"></div>'.repeat(4);$('tabs').innerHTML='';$('filt').innerHTML='';$('rCount').textContent='Searching fares…';
+  F={stops:new Set(),al:new Set(),max:Infinity,times:new Set()};
+  const q=new URLSearchParams({origin:S.o,destination:S.d,depart:S.dep,currency:S.cur,direct:S.direct?'1':'0'});if(S.rt)q.set('return',S.ret);
+  sample=false;let note='';
+  try{let j=await api('/api/flights?'+q);deals=j.deals||[];
+    if(!deals.length){q.set('depart',S.dep.slice(0,7));if(S.rt)q.set('return',S.ret.slice(0,7));j=await api('/api/flights?'+q);deals=j.deals||[];if(deals.length)note='No fares stored for your exact dates, so these are the cheapest on nearby dates this month. '}}
+  catch(e){if(e.off){sample=true;deals=sampleFlights();if(S.direct)deals=deals.filter(d=>d.stops===0)}else{deals=[];$('list').innerHTML=`<div class="note">We couldn't load fares right now (${esc(e.msg)}). Please try again in a moment.</div>`;$('rCount').textContent='';strip();sites();return}}
+  $('resSample').classList.toggle('hide',!sample);
+  $('rCount').textContent=note;
+  filters();draw();strip();sites();
+}
+
+function filters(){
+  if(!deals.length){$('filt').innerHTML='';return}
+  const min=(arr)=>arr.length?money(Math.min(...arr.map(d=>d.price))):'';
+  const stopG=[[0,'Direct'],[1,'1 stop'],[2,'2+ stops']].map(([k,l])=>[k,l,deals.filter(d=>Math.min(d.stops??0,2)===k)]).filter(x=>x[2].length);
+  const als=[...new Set(deals.map(d=>d.airline))].map(a=>[a,deals.filter(d=>d.airline===a)]).sort((a,b)=>Math.min(...a[1].map(d=>d.price))-Math.min(...b[1].map(d=>d.price)));
+  const lo=Math.min(...deals.map(d=>d.price)),hi=Math.max(...deals.map(d=>d.price));
+  const T=[['morning','Morning 06–12'],['afternoon','Afternoon 12–18'],['evening','Evening 18–24'],['night','Night 00–06']];
+  $('filt').innerHTML=`<h3>Stops</h3>${stopG.map(([k,l,a])=>`<label class="fc"><input type="checkbox" data-f="stops" value="${k}">${l}<span>${esc(min(a))}</span></label>`).join('')}
+<h3>Max price</h3><input type="range" id="pr" min="${lo}" max="${hi}" value="${hi}" step="1" aria-label="Maximum price"><div class="mut" id="prL">Up to ${esc(money(hi))}</div>
+<h3>Departure time</h3>${T.map(([k,l])=>`<label class="fc"><input type="checkbox" data-f="times" value="${k}">${l}</label>`).join('')}
+<h3>Airlines</h3>${als.map(([a,arr])=>`<label class="fc"><input type="checkbox" data-f="al" value="${esc(a)}">${esc(AL[a]||arr[0].airlineName||a)}<span>${esc(min(arr))}</span></label>`).join('')}
+<button type="button" class="chip" id="clr" style="margin-top:12px">Clear filters</button>`;
+}
+$('filt').addEventListener('change',e=>{const c=e.target.closest('input[data-f]');if(!c)return;const s=F[c.dataset.f],v=c.dataset.f==='stops'?+c.value:c.value;c.checked?s.add(v):s.delete(v);draw()});
+$('filt').addEventListener('input',e=>{if(e.target.id!=='pr')return;F.max=+e.target.value;$('prL').textContent=`Up to ${money(F.max)}`;draw()});
+$('filt').addEventListener('click',e=>{if(e.target.id!=='clr')return;F={stops:new Set(),al:new Set(),max:Infinity,times:new Set()};filters();draw()});
+
+function shown(){return deals.filter(d=>(!F.stops.size||F.stops.has(Math.min(d.stops??0,2)))&&(!F.al.size||F.al.has(d.airline))&&d.price<=F.max&&(!F.times.size||F.times.has(bucket(d.departAt))))}
+const dur=d=>d.duration||((d.durationTo||0)+(d.durationBack||0))||9e9;
+function draw(){
+  if(!deals.length){$('tabs').innerHTML='';$('list').innerHTML='<div class="note">No recent fares stored for this route. Try nearby airports (for Muscat, try Dubai or Sharjah), other dates, or the airline sites below.</div>';return}
+  const list=shown();
+  const pMin=Math.min(...deals.map(d=>d.price)),dMin=Math.min(...deals.map(dur));
+  const score=d=>d.price/pMin+.6*dur(d)/dMin+.15*((d.stops||0)+(d.backStops||0));
+  const sorters={best:(a,b)=>score(a)-score(b),cheap:(a,b)=>a.price-b.price,fast:(a,b)=>dur(a)-dur(b)||a.price-b.price};
+  const top=k=>list.length?[...list].sort(sorters[k])[0]:null;
+  const tb=[['best','Best'],['cheap','Cheapest'],['fast','Fastest']];
+  $('tabs').innerHTML=tb.map(([k,l])=>{const t=top(k);return`<button type="button" data-s="${k}" class="${sort===k?'on':''}"><b>${l}</b><span>${t?esc(money(t.price))+' · '+esc(hm(t.durationTo||t.duration)):'–'}</span></button>`}).join('');
+  const arr=[...list].sort(sorters[sort]);const cheapest=Math.min(...list.map(d=>d.price));
+  $('rCount').textContent=($('rCount').textContent.startsWith('No fares')?$('rCount').textContent.split('. ')[0]+'. ':'')+`${arr.length} of ${deals.length} fares`;
+  $('list').innerHTML=arr.length?arr.slice(0,40).map(d=>card(d,deals.indexOf(d),d.price===cheapest)).join(''):'<div class="note">No fares match these filters. Clear a filter to see more.</div>';
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;sort=b.dataset.s;draw()});
+const leg=(d,back)=>{const at=back?d.returnAt:d.departAt,st=back?d.backStops:d.stops,du=back?d.durationBack:(d.durationTo||(S.rt?null:d.duration));
+  const a=back?d.destinationAirport:d.originAirport,b=back?d.originAirport:d.destinationAirport;
+  return`<div class="leg"><div class="al" style="background:hsl(${hue(d.airline||'x')} 55% 42%)">${esc(d.airline||'✈')}</div><div class="ln"><div class="t"><b>${esc(tOf(at))}</b><span>${esc(a)} · ${esc(short(at.slice(0,10)))}</span></div><div class="mid">${esc(hm(du))}<i class="${st?'st':''}"></i><span class="${st===0?'dr':'sp'}">${esc(stopsTxt(st))}</span></div><div class="t r"><b>${esc(b)}</b><span>${esc(cityOf(b))}</span></div></div></div>`};
+function card(d,i,best){
+  return`<article class="res"><div class="legs">${leg(d,false)}${d.returnAt?leg(d,true):''}<div class="aln">${esc(d.airlineName||AL[d.airline]||d.airline)}</div></div>
+<div class="buy">${best?'<span class="badge">Cheapest</span>':''}<div><div class="p">${esc(money(d.price))}</div><small>per person${pax()>1?' · about '+esc(money(d.price*pax()))+' total':''}</small></div><button type="button" class="sel" data-i="${i}">Select</button></div></article>`;
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.sel');if(b)detail(deals[+b.dataset.i])});
+
+function detail(d){
+  const url=/^https:\/\//.test(d.url||'')?d.url:'';
+  const seg=(back)=>{const at=back?d.returnAt:d.departAt;return`<div class="seg"><b>${back?'Return':'Outbound'} · ${esc(nice(at.slice(0,10)))}</b><div class="mut">Departs ${esc(tOf(at))} from ${esc(cityOf(back?d.destinationAirport:d.originAirport))} (${esc(back?d.destinationAirport:d.originAirport)}) · ${esc(stopsTxt(back?d.backStops:d.stops))}${(back?d.durationBack:d.durationTo)?' · '+esc(hm(back?d.durationBack:d.durationTo)):''}</div></div>`};
+  $('md').innerHTML=`<button class="x" type="button" aria-label="Close" data-close>×</button><h3 id="mdT">${esc(cityOf(d.originAirport))} → ${esc(cityOf(d.destinationAirport))}</h3><p class="mut" style="margin:4px 0 0">${esc(d.airlineName||AL[d.airline]||d.airline)}</p>
+${seg(false)}${d.returnAt?seg(true):''}
+<div class="seg" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><div style="font:800 28px Archivo,sans-serif">${esc(money(d.price))}</div><div class="mut">per person${pax()>1?` · about ${esc(money(d.price*pax()))} for ${pax()}`:''}</div></div></div>
+${url?`<a class="book" href="${esc(url)}" target="_blank" rel="noopener">Continue to book</a>`:`<div class="book" style="opacity:.6">Booking opens when live prices are connected</div>`}
+<ul><li>You'll finish booking on the seller's site, where the live price is confirmed.</li><li>Check baggage allowance and fees before paying.</li></ul>`;
+  $('ov').classList.remove('hide');$('md').querySelector('.x').focus();
+}
+$('ov').addEventListener('click',e=>{if(e.target===$('ov')||e.target.closest('[data-close]'))$('ov').classList.add('hide')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('ov').classList.add('hide')});
+
+async function strip(){
+  const days=[];for(let i=-3;i<=3;i++)days.push(add(S.dep,i));
+  const months=[...new Set(days.map(d=>d.slice(0,7)))];let prices={};
+  try{for(const m of months){const j=await api(`/api/calendar?${new URLSearchParams({origin:S.o,destination:S.d,month:m,currency:S.cur,direct:S.direct?'1':'0'})}`);Object.assign(prices,j.days||{})}}
+  catch(e){if(e.off)for(const m of months)Object.assign(prices,sampleCal(m))}
+  const vals=days.map(d=>prices[d]).filter(Number.isFinite),low=Math.min(...vals);
+  $('strip').innerHTML=days.map(d=>`<button type="button" class="sd ${d===S.dep?'on':''} ${prices[d]===low?'cheap':''}" data-d="${d}" ${d<today?'disabled':''}><span>${esc(parse(d).toLocaleDateString(undefined,{weekday:'short',day:'numeric'}))}</span><b>${prices[d]!=null?esc(money(prices[d])):'–'}</b></button>`).join('');
+}
+$('strip').addEventListener('click',e=>{const b=e.target.closest('.sd');if(!b||b.disabled)return;const len=S.rt?diff(S.dep,S.ret):0;S.dep=b.dataset.d;if(S.rt)S.ret=add(S.dep,len);save();syncForm();runSearch()});
+
+function sites(){
+  const o=S.o,d=S.d,r=S.rt?S.ret:'',ax=pax()>1?`/${pax()}adults`:'';
+  const L=[['Google Flights',`https://www.google.com/travel/flights?q=${E(`Flights from ${o} to ${d} on ${S.dep}${r?` returning ${r}`:' one way'}`)}`],
+  ['Skyscanner',`https://www.skyscanner.net/transport/flights/${o.toLowerCase()}/${d.toLowerCase()}/${yymmdd(S.dep)}/${r?yymmdd(r)+'/':''}?adultsv2=${S.ad}&rtn=${r?1:0}`],
+  ['Kayak',`https://www.kayak.com/flights/${o}-${d}/${S.dep}${r?'/'+r:''}${ax}?sort=price_a`]];
+  $('moreSites').innerHTML=`<span class="mut" style="flex-basis:100%">Also compare on</span>`+L.map(([n,u])=>`<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${n} ↗</a>`).join('');
+}
+
+/* ---------- hotels ---------- */
+$('hi').value=add(today,21);$('ho').value=add(today,28);
+$('hs').addEventListener('submit',e=>{e.preventDefault();const c=$('hc').value.trim(),ci=$('hi').value,co=$('ho').value;const[g,rm]=$('hg').value.split('-').map(Number);
+  if(!c||!ci||!co||co<=ci){$('hRes').innerHTML='<p class="err">Enter a city and a check-out date after check-in.</p>';return}
+  const n=diff(ci,co);
+  const P=[['Booking.com','Sorted by lowest price · free cancellation filters',`https://www.booking.com/searchresults.html?ss=${E(c)}&checkin=${ci}&checkout=${co}&group_adults=${g}&no_rooms=${rm}&group_children=0&order=price`],
+  ['Agoda','Often cheapest in Asia and the Middle East',`https://www.agoda.com/search?textToSearch=${E(c)}&checkIn=${ci}&checkOut=${co}&adults=${g}&rooms=${rm}`],
+  ['Hotels.com','Collect nights toward rewards',`https://www.hotels.com/Hotel-Search?destination=${E(c)}&startDate=${ci}&endDate=${co}&adults=${g}&rooms=${rm}&sort=PRICE_LOW_TO_HIGH`],
+  ['Kayak Hotels','Compares many booking sites at once',`https://www.kayak.com/hotels/${E(c)}/${ci}/${co}/${g}adults${rm>1?`/${rm}rooms`:''}?sort=price_a`],
+  ['Google Hotels','Price map and date calendar',`https://www.google.com/travel/search?q=${E(`hotels in ${c} ${ci} to ${co}`)}`]];
+  $('hRes').innerHTML=`<h2>${esc(c)} · ${esc(short(ci))} – ${esc(short(co))}</h2><p class="mut" style="margin:0">${n} night${n>1?'s':''} · ${g} guest${g>1?'s':''} · ${rm} room${rm>1?'s':''}. Each site opens already searched, cheapest first.</p><div class="prov">${P.map(([n,s,u])=>`<a class="pv" href="${esc(u)}" target="_blank" rel="noopener"><div><b>${n}</b><span>${s}</span></div><em>View prices</em></a>`).join('')}</div>`;
+});
+
+/* ---------- router ---------- */
+const VIEWS=['home','results','hotels','about','privacy'];
+function go(v){if(location.hash==='#'+v)route();else location.hash=v}
+function route(){
+  let h=location.hash.slice(1)||'home';let anchor=null;
+  if(!VIEWS.includes(h)){anchor=document.getElementById(h);h='home'}
+  view=h;VIEWS.forEach(v=>$('v-'+v).classList.toggle('hide',v!==h));
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===h||(h==='results'&&a.dataset.v==='home')||(anchor&&a.dataset.v===anchor.id)));
+  if(h==='results'){$('resSearch').append($('sc'));runSearch()}
+  else{if(h==='home'){document.querySelector('#v-home>.wrap').append($('sc'));document.title=`${BRAND} — Cheap Flights`}else document.title=`${h[0].toUpperCase()+h.slice(1)} — ${BRAND}`}
+  if(anchor)anchor.scrollIntoView();else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+syncForm();loadDeals();route();
+}
+</script>
+</body>
+</html>
